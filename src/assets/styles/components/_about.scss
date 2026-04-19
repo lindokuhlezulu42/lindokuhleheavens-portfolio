@@ -1,0 +1,463 @@
+// Variables
+$yellow: #fbbf24;
+$yellow-light: #fcd34d;
+$black: #0a0a0a;
+$black-light: #1a1a1a;
+$black-dark: #050505;
+$white: #ffffff;
+$gray: #9ca3af;
+$gray-light: #d1d5db;
+
+.about-section {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $black-dark 0%, $black 100%);
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // Background pattern
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(251, 191, 36, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+}
+
+.about-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+// Header - Centered
+.about-header {
+  margin-bottom: 4rem;
+  text-align: center;
+  width: 100%;
+}
+
+.about-label {
+  display: inline-block;
+  color: $yellow;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  font-family: 'Courier New', monospace;
+}
+
+.about-heading {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: $white;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.about-line {
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, $yellow 0%, transparent 100%);
+  margin: 1.5rem auto 0;
+  border-radius: 3px;
+}
+
+// Content - Centered Layout
+.about-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+// Bio Cards - Centered
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+.bio-card {
+  background: linear-gradient(145deg, $black-light, rgba(26, 26, 26, 0.8));
+  border: 1px solid rgba(251, 191, 36, 0.1);
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, $yellow, transparent);
+    transform: scaleX(0) translateX(-50%);
+    transform-origin: center;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    border-color: rgba(251, 191, 36, 0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(251, 191, 36, 0.1);
+
+    &::before {
+      transform: scaleX(1) translateX(-50%);
+    }
+  }
+}
+
+// ✅ UPDATED: React Icons styling for bio-icon
+.bio-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: $yellow;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 3rem;
+    height: 3rem;
+    color: $yellow;
+    transition: transform 0.3s ease;
+  }
+
+  .bio-card:hover & svg {
+    transform: scale(1.1);
+  }
+}
+
+.bio-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $white;
+  margin: 0 0 1.5rem 0;
+}
+
+.bio-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: $gray-light;
+  margin: 0 0 1rem 0;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.highlight {
+  color: $yellow;
+  font-weight: 600;
+  position: relative;
+  
+ 
+}
+
+// Sidebar - Centered Layout
+.about-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+.sidebar-card {
+  background: linear-gradient(145deg, $black-light, rgba(26, 26, 26, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  text-align: center;
+
+  &:hover {
+    border-color: rgba(251, 191, 36, 0.2);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.sidebar-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $white;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  // ✅ UPDATED: React Icons styling for title-icon
+  svg.title-icon {
+    color: $yellow;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+// Skills - Centered
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  color: $yellow-light;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(251, 191, 36, 0.2);
+    border-color: $yellow;
+    transform: translateY(-2px);
+  }
+}
+
+.skill-dot {
+  width: 6px;
+  height: 6px;
+  background: $yellow;
+  border-radius: 50%;
+  box-shadow: 0 0 10px $yellow;
+}
+
+// Info Card - Centered
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+// ✅ UPDATED: React Icons styling for info-label
+.info-label {
+  font-size: 0.85rem;
+  color: $gray;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  svg {
+    color: $yellow;
+    width: 0.9rem;
+    height: 0.9rem;
+    flex-shrink: 0;
+  }
+}
+
+.info-value {
+  font-size: 1rem;
+  color: $white;
+  font-weight: 600;
+}
+
+.status-open {
+  color: $yellow;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// CTA Card - Centered
+.cta-card {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
+  border: 2px solid rgba(251, 191, 36, 0.3);
+  text-align: center;
+}
+
+.cta-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $white;
+  margin: 0 0 1rem 0;
+}
+
+.cta-text {
+  font-size: 1rem;
+  color: $gray-light;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.6;
+}
+
+// ✅ UPDATED: Yellow rounded CTA button (Link element)
+.cta-button {
+  width: 200px;
+  background: linear-gradient(135deg, $yellow 0%, $yellow-light 100%);
+  color: $black;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px; // ✅ Fully rounded pill shape
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  margin: 0 auto;
+  text-decoration: none; // ✅ For Link element
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+    filter: brightness(1.05);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.button-arrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.cta-button:hover .button-arrow {
+  transform: translateX(5px);
+}
+
+// Responsive
+@media (max-width: 968px) {
+  .about-heading {
+    font-size: 2.5rem;
+  }
+
+  .bio-card,
+  .sidebar-card {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-section {
+    padding: 6rem 1.5rem 3rem;
+  }
+
+  .about-heading {
+    font-size: 2rem;
+  }
+
+  .bio-title,
+  .sidebar-title {
+    font-size: 1.3rem;
+  }
+
+  .bio-text {
+    font-size: 1rem;
+  }
+
+  .skill-tag {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .cta-button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  // ✅ Responsive icon sizing
+  .bio-icon svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bio-card,
+.sidebar-card {
+  animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.bio-card:nth-child(1) { animation-delay: 0.1s; }
+.bio-card:nth-child(2) { animation-delay: 0.2s; }
+.sidebar-card:nth-child(1) { animation-delay: 0.3s; }
+.sidebar-card:nth-child(2) { animation-delay: 0.4s; }
+.sidebar-card:nth-child(3) { animation-delay: 0.5s; }
